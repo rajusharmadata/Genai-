@@ -1,28 +1,30 @@
 # GenAI
 
-Generative AI practice repository — small experiments with GenAI APIs in JavaScript.
+Generative AI practice — small Node.js experiments calling LLM APIs through
+the OpenAI-compatible client.
 
-## 🛠️ Tech Stack
+## Experiments
 
-- **Language:** JavaScript (Node.js)
-- **Focus:** Generative AI API experiments
+| File | Provider | Env var needed |
+|---|---|---|
+| `genai01/index.js` | NVIDIA integrate API (streaming) | `NVIDIA_API_KEY` |
+| `genai01/open__api.js` | OpenRouter | `OPENROUTER_API_KEY` |
 
-## 📁 Project Structure
-
-```text
-genai01/   # First GenAI experiment (index.js)
-```
-
-## 🚀 Getting Started
+## Run
 
 ```bash
 cd genai01
-node index.js
+npm install
+NVIDIA_API_KEY=your-key node index.js "Explain transformers in 2 lines"
+OPENROUTER_API_KEY=your-key node open__api.js
 ```
 
-> Add your API key via environment variables as required by the experiment.
+Keys are read from environment variables only (see `.env.example` for the
+names). Earlier revisions of these files contained hardcoded keys; those
+keys are compromised and must be rotated/revoked at the provider — removing
+them from the latest commit does not erase git history.
 
-## 👤 Author
+## Author
 
 **Raju Sharma** — B.Tech CSE '27, Delhi, India
 
